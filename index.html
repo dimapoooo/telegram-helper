@@ -4,50 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10111a">
-<title>Telegram Helper V3</title>
+<title>Telegram Helper V6</title>
 <style>
-:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:dark;--bg:#10111a;--glow:#242044;--panel:#1b1d29;--line:#343447;--text:#f5f5fa;--muted:#b9bbca;--accent:#7954dc;--accent2:#302650;--field:#11131c}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#242044 0,#10111a 55%);color:#f5f5fa;padding:calc(18px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom))}
-.app{max-width:640px;margin:auto}
-header{padding:12px 4px 16px}
-.brand{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.8px;color:#b9a8ff;font-weight:800}
-.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9c72ff,#5530b8);display:grid;place-items:center;font-size:18px;color:white}
-h1{font-size:27px;margin:14px 0 5px;letter-spacing:-.5px}
-p{color:#b9bbca;font-size:14px;line-height:1.5;margin:7px 0}
-.card{background:#1b1d29eF;border:1px solid #343447;border-radius:19px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0002}
+body{margin:0;background:radial-gradient(ellipse at top,var(--glow) 0,var(--bg) 58%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(18px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom));min-height:100vh}
+.app{max-width:640px;margin:auto}header{padding:12px 4px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.8px;color:var(--muted);font-weight:800}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:18px;color:white}
+h1{font-size:27px;margin:14px 0 5px;letter-spacing:-.5px}p{color:var(--muted);font-size:14px;line-height:1.5;margin:7px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0002}
 .section-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px}
-.num{background:#302650;color:#cbbaff;border-radius:8px;padding:5px 8px;font-size:12px}
+.num{background:var(--accent2);color:#e4d9ff;border-radius:8px;padding:5px 8px;font-size:12px}
 label{display:block;font-weight:650;font-size:13px;margin:14px 0 8px}
-textarea,input{width:100%;background:#11131c;color:#fff;border:1px solid #3d4053;border-radius:12px;padding:13px;font:inherit;outline:none}
+textarea,input,select{width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;outline:none}
 textarea{min-height:120px;resize:vertical;line-height:1.45}
-input:focus,textarea:focus{border-color:#9875f5}
-button,.filelabel{display:inline-flex;align-items:center;justify-content:center;background:#7954dc;color:white;border:0;border-radius:12px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer;min-height:43px}
-.filelabel{width:100%;margin-top:13px}
-.secondary{background:#303344;color:#f1efff}
-.wide{width:100%;margin-top:10px}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.pill{background:#11131c;border:1px solid #303344;border-radius:10px;padding:9px 11px;color:#d9d7e8;font-size:13px}
-.hint{font-size:12px;color:#9fa3b6}
-#users{margin-top:10px}
-.user{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #303344}
-.user:last-child{border:0}
-.username{font-weight:750;overflow-wrap:anywhere}
-.actions{display:flex;gap:7px;flex-shrink:0}
-.actions button{padding:9px 11px;min-height:37px;font-size:12px}
-.empty{color:#aeb1c2;text-align:center;padding:20px 8px;font-size:14px}
-.hidden{display:none}
-.notice{background:#28233b;border:1px solid #4b3b70;border-radius:12px;padding:11px 12px;margin-top:12px;color:#cfc4f5;font-size:12px;line-height:1.45}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+button,.filelabel{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:white;border:0;border-radius:12px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer;min-height:43px}
+.filelabel{width:100%;margin-top:13px}.secondary{background:#303344;color:#f1efff}.danger{background:#633044}.wide{width:100%;margin-top:10px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.pill{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 11px;color:#d9d7e8;font-size:13px}
+.hint{font-size:12px;color:#9fa3b6}#users{margin-top:10px}.user{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.user:last-child{border:0}
+.username{font-weight:750;overflow-wrap:anywhere}.actions{display:flex;gap:7px;flex-shrink:0}.actions button{padding:9px 11px;min-height:37px;font-size:12px}
+.empty{color:#aeb1c2;text-align:center;padding:20px 8px;font-size:14px}.hidden{display:none}
+.notice{background:var(--accent2);border:1px solid var(--accent);border-radius:12px;padding:11px 12px;margin-top:12px;color:#e0d7fa;font-size:12px;line-height:1.45}
 .footer{text-align:center;color:#777b90;font-size:11px;padding:14px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row button{white-space:nowrap}
+.template-list{display:grid;gap:8px;margin-top:12px}.template{display:flex;gap:8px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:9px}
+.template-main{flex:1;min-width:0;text-align:left;background:transparent;color:var(--text);padding:5px;display:block}
+.template-name{font-weight:750;font-size:13px}.template-preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.template .small{padding:8px 10px;min-height:36px;font-size:12px}.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.theme-choice{background:var(--field);border:1px solid var(--line);justify-content:flex-start;gap:8px}.swatch{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid #ffffff55}
+.effect-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.effect-choice{background:var(--field);border:1px solid var(--line);color:var(--text);justify-content:flex-start;gap:8px}
+.effect-choice.active,.theme-choice.active{outline:2px solid var(--accent);border-color:var(--accent)}
+#ambient{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#ambient .particle{position:absolute;top:-12vh;left:var(--x);font-size:var(--size);opacity:var(--opacity);animation:fall var(--duration) linear var(--delay) infinite}
+#wallpaper{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;pointer-events:none;transition:opacity .25s}
+#wallpaperShade{position:fixed;inset:0;background:linear-gradient(#090a1288,#090a12aa);z-index:1;pointer-events:none;display:none}
+body.has-wallpaper #wallpaper{opacity:.62}
+body.has-wallpaper #wallpaperShade{display:block}
+.settings-card{padding:14px}
+.compact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.compact-grid button{min-height:39px;padding:9px;font-size:13px}
+.profile-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:4px}
+.profile-status{font-size:10px;padding:4px 7px;border-radius:7px;background:var(--accent2);color:var(--text)}
+.note-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 9px;min-height:32px;font-size:11px}
+.help-item{padding:9px 0;border-bottom:1px solid var(--line)}
+.help-item:last-child{border:0}
+.wallpaper-preview{height:105px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(135deg,var(--accent2),var(--panel));display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:12px;margin-top:10px}
+.wallpaper-preview img,.wallpaper-preview video{width:100%;height:100%;object-fit:cover}
+.small-label{font-size:11px;color:var(--muted);margin-top:7px}
+@keyframes fall{to{transform:translate3d(var(--drift),115vh,0) rotate(360deg)}}
+@keyframes screenIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.screen:not(.hidden){animation:screenIn .28s ease-out both}
+.screen:not(.hidden) .card{animation:cardIn .32s ease-out both}
+button,.filelabel{transition:transform .14s ease,filter .14s ease,background-color .18s ease}
+button:active,.filelabel:active{transform:scale(.975);filter:brightness(1.12)}
+.nav-item{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .18s ease}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+.app{position:relative;z-index:3}.bottom-nav{position:fixed;z-index:20}
+body{position:relative}
+@media(max-width:390px){.user{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1}}
+
+body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.screen{display:block}.screen.hidden{display:none}
+.screen-heading{padding:10px 4px 6px}
+.screen-heading h1{margin:5px 0;font-size:30px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:800}
+.bottom-nav{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:9px 18px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.nav-item{flex:1;max-width:260px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 14px}
+.nav-item.active{background:var(--accent2);color:var(--text);border-color:var(--accent)}
+.nav-icon{font-size:18px;line-height:1}
+.settings-card{margin-top:14px}
 </style>
 </head>
 <body>
+<div id="ambient" aria-hidden="true"></div>
+<video id="wallpaper" autoplay muted loop playsinline></video>
+<div id="wallpaperShade" aria-hidden="true"></div>
 <main class="app">
 <header>
  <div class="brand"><span class="logo">✦</span> PERSONAL TOOL</div>
- <h1>Telegram Helper <span style="color:#a88aff">V3</span></h1>
- <p>Загрузи TXT, найди нужный профиль и подготовь сообщение. Отправка всегда остаётся ручной.</p>
+ <h1>Helper</h1>
+ <p>Профили, сообщения и удобные настройки в одном месте.</p>
 </header>
+<section id="helperScreen" class="screen">
 <section class="card">
  <div class="section-title"><span class="num">01</span> Импорт списка</div>
  <label class="filelabel" for="file">Выбрать TXT-файл</label>
@@ -56,60 +100,321 @@ button,.filelabel{display:inline-flex;align-items:center;justify-content:center;
  <div class="stats"><span class="pill" id="count">Пользователей: 0</span><span class="pill" id="dupes">Дубликатов: 0</span></div>
 </section>
 <section class="card">
- <div class="section-title"><span class="num">02</span> Общее сообщение</div>
+ <div class="section-title"><span class="num">02</span> Сообщения</div>
+ <label for="templateSelect">Выбрать сохранённое сообщение</label>
+ <select id="templateSelect"><option value="">— Выбери шаблон —</option></select>
+ <label for="templateName">Название сообщения</label>
+ <input id="templateName" placeholder="Например: Приветствие">
  <label for="message">Текст сообщения</label>
  <textarea id="message" placeholder="Напиши здесь сообщение…"></textarea>
- <button class="secondary wide" id="copy">Скопировать сообщение</button>
- <div class="notice">Отправляй сообщения только тем людям, которые согласились их получать. Приложение не рассылает сообщения автоматически.</div>
+ <div class="row" style="margin-top:10px">
+  <button id="saveTemplate" style="flex:1">Сохранить сообщение</button>
+  <button id="copy" class="secondary" style="flex:1">Копировать</button>
+ </div>
+ <div id="templates" class="template-list"></div>
+ <div class="notice">Сохраняй несколько шаблонов и выбирай нужный перед открытием профиля. Пиши только людям, которые согласились получать сообщения. Автоматической рассылки нет.</div>
 </section>
 <section class="card">
- <div class="section-title"><span class="num">03</span> Список профилей</div>
+ <div class="section-title"><span class="num">03</span> Profiles Manager</div>
+ <p>Отмечай статус контакта и добавляй личные заметки.</p>
  <label for="filter">Поиск пользователя</label>
  <input id="filter" placeholder="Введи username…">
  <div id="users" class="empty">Сначала выбери TXT-файл.</div>
 </section>
-<div class="footer">Telegram Helper · V3 · данные TXT обрабатываются на устройстве</div>
+<div class="footer">Telegram Helper · V6 · данные хранятся на устройстве</div>
+</section>
+<section class="screen hidden" id="settingsScreen">
+ <div class="screen-heading">
+  <span class="eyebrow">PERSONALIZE</span>
+  <h1>Settings</h1>
+  <p>Настрой внешний вид приложения.</p>
+ </div>
+ <section class="card settings-card">
+  <div class="section-title"><span class="num">01</span> Appearance</div>
+  <p>Выбери цветовую тему.</p>
+  <div class="theme-grid">
+   <button class="theme-choice" data-theme="purple"><i class="swatch" style="background:#7954dc"></i> Purple</button>
+   <button class="theme-choice" data-theme="blue"><i class="swatch" style="background:#367bd6"></i> Blue</button>
+   <button class="theme-choice" data-theme="green"><i class="swatch" style="background:#269b72"></i> Green</button>
+   <button class="theme-choice" data-theme="light"><i class="swatch" style="background:#eeeeF5"></i> Light</button>
+   <button class="theme-choice" data-theme="pink"><i class="swatch" style="background:#e45c9b"></i> Pink</button>
+   <button class="theme-choice" data-theme="red"><i class="swatch" style="background:#e34b5d"></i> Red</button>
+   <button class="theme-choice" data-theme="orange"><i class="swatch" style="background:#e58a36"></i> Orange</button>
+   <button class="theme-choice" data-theme="cyan"><i class="swatch" style="background:#27b8c7"></i> Cyan</button>
+   <button class="theme-choice" data-theme="gold"><i class="swatch" style="background:#c69a35"></i> Gold</button>
+   <button class="theme-choice" data-theme="mono"><i class="swatch" style="background:#8b91a3"></i> Graphite</button>
+  </div>
+ </section>
+ <section class="card settings-card">
+  <div class="section-title"><span class="num">02</span> Background effects</div>
+  <p>Добавь лёгкую анимацию на фон приложения.</p>
+  <div class="effect-grid">
+   <button class="effect-choice" data-effect="none">○ None</button>
+   <button class="effect-choice" data-effect="snow">❄ Snow</button>
+   <button class="effect-choice" data-effect="stars">✦ Stars</button>
+   <button class="effect-choice" data-effect="bubbles">○ Bubbles</button>
+   <button class="effect-choice" data-effect="hearts">♡ Hearts</button>
+   <button class="effect-choice" data-effect="sparkles">✧ Sparkles</button>
+  </div>
+ </section>
+ <section class="card settings-card">
+  <div class="section-title"><span class="num">03</span> My wallpaper</div>
+  <p>Выбери фото, GIF или видео из галереи — оно будет фоном приложения.</p>
+  <label class="filelabel" for="wallpaperFile">Выбрать из галереи</label>
+  <input id="wallpaperFile" type="file" accept="image/*,video/*" class="hidden">
+  <div class="wallpaper-preview" id="wallpaperPreview">Предпросмотр фона</div>
+  <p class="small-label" id="wallpaperInfo">Поддерживаются фото, GIF и видео. Для видео звук отключён.</p>
+  <div class="compact-grid" style="margin-top:9px">
+   <button class="secondary" id="removeWallpaper" type="button">Убрать фон</button>
+   <button class="secondary" id="resetEffects" type="button">Сбросить эффекты</button>
+  </div>
+ </section>
+ <section class="card settings-card">
+  <div class="section-title"><span class="num">04</span> Interface sounds</div>
+  <p>Тихий звук при нажатии на кнопки.</p>
+  <button class="secondary wide" id="soundToggle" type="button">Sounds: Off</button>
+  <p class="small-label">Звук включается только после твоего нажатия. Можно отключить в любой момент.</p>
+ </section>
+ <section class="card settings-card">
+  <div class="section-title"><span class="num">05</span> Help Center</div>
+  <div class="help-item"><b>Как добавить профили?</b><p>Загрузи TXT-файл с username. Дубликаты будут удалены автоматически.</p></div>
+  <div class="help-item"><b>Как сохраняются сообщения?</b><p>Нажми «Сохранить сообщение». Шаблоны остаются в браузере на этом устройстве.</p></div>
+  <div class="help-item"><b>Как поставить обои?</b><p>Открой Settings → My wallpaper и выбери фото, GIF или видео из галереи.</p></div>
+  <div class="help-item"><b>Как открыть профиль?</b><p>Нажми «Открыть профиль» рядом с username. Отправка сообщений всегда вручную.</p></div>
+ </section>
+ <section class="card settings-card">
+  <div class="section-title"><span class="num">06</span> Data & privacy</div>
+  <p>TXT-файлы обрабатываются прямо на устройстве. Сохранённые шаблоны и выбранная тема хранятся в браузере этого устройства.</p>
+ </section>
+ <div class="footer">Telegram Helper · V6</div>
+</section>
 </main>
+<nav class="bottom-nav" aria-label="Main navigation">
+ <button class="nav-item active" id="helperTab" type="button"><span class="nav-icon">⌂</span><span>Helper</span></button>
+ <button class="nav-item" id="settingsTab" type="button"><span class="nav-icon">⚙</span><span>Settings</span></button>
+</nav>
 <script>
 let users=[];
 const $=id=>document.getElementById(id);
-function cleanUsername(s){return s.replace(/^@/,'').trim()}
+const KEY='telegramHelperTemplatesV4';
+const THEMES={
+ purple:{bg:'#10111a',glow:'#242044',panel:'#1b1d29ef',line:'#343447',text:'#f5f5fa',muted:'#b9bbca',accent:'#7954dc',accent2:'#302650',field:'#11131c',scheme:'dark'},
+ blue:{bg:'#0c1422',glow:'#17365b',panel:'#172438',line:'#2b4564',text:'#f3f7ff',muted:'#b6c6dd',accent:'#367bd6',accent2:'#203d65',field:'#0e1b2c',scheme:'dark'},
+ green:{bg:'#0d1715',glow:'#174338',panel:'#172722',line:'#315348',text:'#f2fff8',muted:'#b6d1c4',accent:'#269b72',accent2:'#194b3b',field:'#0d1b17',scheme:'dark'},
+ light:{bg:'#eef0f7',glow:'#d9d7f4',panel:'#ffffff',line:'#d7d9e5',text:'#202235',muted:'#62677d',accent:'#6845c5',accent2:'#e8e1fa',field:'#f5f6fb',scheme:'light'},
+ pink:{bg:'#1b101a',glow:'#542342',panel:'#2a1928',line:'#58324f',text:'#fff3fb',muted:'#d9b9ce',accent:'#e45c9b',accent2:'#542442',field:'#1c111b',scheme:'dark'},
+ red:{bg:'#1a1013',glow:'#54202b',panel:'#29191e',line:'#58313b',text:'#fff4f5',muted:'#d9b9be',accent:'#e34b5d',accent2:'#54212d',field:'#1d1115',scheme:'dark'},
+ orange:{bg:'#1b140e',glow:'#56371b',panel:'#2a2118',line:'#5b452d',text:'#fff8ee',muted:'#ddc6a8',accent:'#e58a36',accent2:'#563719',field:'#1d160f',scheme:'dark'},
+ cyan:{bg:'#0c171b',glow:'#17434b',panel:'#17272c',line:'#31535b',text:'#f0fdff',muted:'#b6d5da',accent:'#27b8c7',accent2:'#194b55',field:'#0d1b20',scheme:'dark'},
+ gold:{bg:'#19160e',glow:'#51411b',panel:'#292418',line:'#594b2c',text:'#fff9e8',muted:'#d8cba8',accent:'#c69a35',accent2:'#514019',field:'#1c180f',scheme:'dark'},
+ mono:{bg:'#111318',glow:'#30343f',panel:'#20232b',line:'#414653',text:'#f4f5f7',muted:'#b9bdc8',accent:'#8b91a3',accent2:'#343945',field:'#151820',scheme:'dark'}
+};
+function setTheme(name){
+ const t=THEMES[name]||THEMES.purple,root=document.documentElement;
+ for(const [k,v] of Object.entries(t))if(k!=='scheme')root.style.setProperty('--'+k,v);
+ document.documentElement.style.colorScheme=t.scheme;
+ localStorage.setItem('telegramHelperThemeV4',name);
+}
+function getTemplates(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+const PROFILE_KEY='telegramHelperProfilesV6';
+function getProfileData(username){try{return JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')[username.toLowerCase()]||{status:'New',note:''}}catch{return {status:'New',note:''}}}
+function saveProfileData(username,data){let all={};try{all=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{}all[username.toLowerCase()]=data;localStorage.setItem(PROFILE_KEY,JSON.stringify(all))}
+const EFFECTS={
+ none:[],
+ snow:['❄','❅','❆'],
+ stars:['✦','✧','⋆','·'],
+ bubbles:['○','◦','◌'],
+ hearts:['♡','♥'],
+ sparkles:['✧','✦','✨','⋆']
+};
+function setEffect(name){
+ const chosen=EFFECTS[name]?name:'none',layer=$('ambient');
+ layer.replaceChildren();
+ if(chosen!=='none'){
+  const symbols=EFFECTS[chosen];
+  for(let i=0;i<24;i++){
+   const el=document.createElement('span');el.className='particle';
+   el.textContent=symbols[i%symbols.length];
+   el.style.setProperty('--x',(Math.random()*100)+'%');
+   el.style.setProperty('--size',(12+Math.random()*15)+'px');
+   el.style.setProperty('--opacity',(0.22+Math.random()*0.48).toFixed(2));
+   el.style.setProperty('--duration',(9+Math.random()*13)+'s');
+   el.style.setProperty('--delay',(-Math.random()*20)+'s');
+   el.style.setProperty('--drift',((Math.random()*100)-50)+'px');
+   layer.append(el);
+  }
+ }
+ localStorage.setItem('telegramHelperEffectV5',chosen);
+ document.querySelectorAll('[data-effect]').forEach(b=>b.classList.toggle('active',b.dataset.effect===chosen));
+}
+const WALL_DB='telegramHelperWallpaperDB',WALL_STORE='wallpapers';
+function openWallpaperDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(WALL_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore(WALL_STORE);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function storeWallpaper(file){const db=await openWallpaperDB();await new Promise((resolve,reject)=>{const tx=db.transaction(WALL_STORE,'readwrite');tx.objectStore(WALL_STORE).put({blob:file,type:file.type,name:file.name},'active');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}
+async function readWallpaper(){const db=await openWallpaperDB();const data=await new Promise((resolve,reject)=>{const req=db.transaction(WALL_STORE).objectStore(WALL_STORE).get('active');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});db.close();return data}
+async function deleteWallpaper(){const db=await openWallpaperDB();await new Promise((resolve,reject)=>{const tx=db.transaction(WALL_STORE,'readwrite');tx.objectStore(WALL_STORE).delete('active');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}
+let wallpaperUrl=null;
+function showWallpaperPreview(blob,type,name){
+ if(wallpaperUrl)URL.revokeObjectURL(wallpaperUrl);
+ wallpaperUrl=URL.createObjectURL(blob);
+ const preview=$('wallpaperPreview');preview.replaceChildren();
+ if(type.startsWith('video/')){
+  const v=document.createElement('video');v.src=wallpaperUrl;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;preview.append(v);
+ }else{const img=document.createElement('img');img.src=wallpaperUrl;img.alt='Wallpaper preview';preview.append(img)}
+ $('wallpaperInfo').textContent='Выбрано: '+name;
+ const wall=$('wallpaper');
+ if(type.startsWith('video/')){wall.style.display='block';wall.src=wallpaperUrl;wall.load();wall.play().catch(()=>{});wall.removeAttribute('poster');document.body.classList.add('has-wallpaper')}
+ else{wall.pause();wall.removeAttribute('src');wall.load();wall.style.display='none';document.body.style.backgroundImage='linear-gradient(#090a1288,#090a12aa),url("'+wallpaperUrl+'")';document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';document.body.classList.add('has-wallpaper')}
+}
+async function loadSavedWallpaper(){try{const data=await readWallpaper();if(data)showWallpaperPreview(data.blob,data.type,data.name)}catch{}}
+function saveTemplates(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function renderTemplates(){
+ const arr=getTemplates(),sel=$('templateSelect'),current=sel.value;
+ sel.replaceChildren(new Option('— Выбери шаблон —',''));
+ arr.forEach((t,i)=>sel.add(new Option(t.name||'Сообщение '+(i+1),String(i))));
+ if(arr[current])sel.value=current;
+ const box=$('templates');box.replaceChildren();
+ if(!arr.length){const p=document.createElement('p');p.className='hint';p.textContent='Пока нет сохранённых сообщений.';box.append(p);return}
+ arr.forEach((t,i)=>{
+  const item=document.createElement('div');item.className='template';
+  const pick=document.createElement('button');pick.className='template-main';pick.type='button';
+  const name=document.createElement('div');name.className='template-name';name.textContent=t.name||'Сообщение '+(i+1);
+  const preview=document.createElement('div');preview.className='template-preview';preview.textContent=t.text;
+  pick.append(name,preview);pick.onclick=()=>loadTemplate(i);
+  const del=document.createElement('button');del.className='small danger';del.textContent='Удалить';del.onclick=()=>{if(confirm('Удалить этот шаблон?')){const a=getTemplates();a.splice(i,1);saveTemplates(a);renderTemplates()}};
+  item.append(pick,del);box.append(item);
+ });
+}
+function loadTemplate(i){const t=getTemplates()[i];if(!t)return;$('templateSelect').value=String(i);$('templateName').value=t.name;$('message').value=t.text}
 function render(){
- const q=$('filter').value.trim().toLowerCase();
- const list=users.filter(u=>u.toLowerCase().includes(q));
- $('count').textContent='Пользователей: '+users.length;
- $('users').replaceChildren();
+ const q=$('filter').value.trim().toLowerCase(),list=users.filter(u=>u.toLowerCase().includes(q));
+ $('count').textContent='Пользователей: '+users.length;$('users').replaceChildren();
  if(!list.length){$('users').className='empty';$('users').textContent=users.length?'Ничего не найдено.':'Сначала выбери TXT-файл.';return}
  $('users').className='';
  list.forEach(u=>{
   const row=document.createElement('div');row.className='user';
+  const info=document.createElement('div');info.style.minWidth='0';info.style.flex='1';
   const name=document.createElement('span');name.className='username';name.textContent='@'+u;
+  const meta=document.createElement('div');meta.className='profile-meta';
+  const saved=getProfileData(u);
+  const status=document.createElement('button');status.type='button';status.className='profile-status';status.textContent=saved.status||'New';
+  status.title='Нажми, чтобы изменить статус';
+  status.onclick=()=>{const states=['New','Contacted','Done'];const next=states[(states.indexOf(saved.status||'New')+1)%states.length];saved.status=next;saveProfileData(u,saved);status.textContent=next};
+  const notePreview=document.createElement('span');notePreview.className='hint';notePreview.textContent=saved.note?'Заметка: '+saved.note:'';
+  meta.append(status,notePreview);info.append(name,meta);
   const actions=document.createElement('div');actions.className='actions';
+  const note=document.createElement('button');note.className='note-btn';note.textContent='Заметка';
+  note.onclick=()=>{const value=prompt('Заметка для @'+u,saved.note||'');if(value===null)return;saved.note=value.trim();saveProfileData(u,saved);render()};
+  actions.append(note);
   const cp=document.createElement('button');cp.className='secondary';cp.textContent='Копировать';
   cp.onclick=async()=>{try{await navigator.clipboard.writeText('@'+u);cp.textContent='Готово ✓';setTimeout(()=>cp.textContent='Копировать',1200)}catch{alert('@'+u)}};
   const open=document.createElement('button');open.textContent='Открыть профиль';
-  open.onclick=()=>{const msg=$('message').value.trim();let url='https://t.me/'+encodeURIComponent(u);if(msg)url+='?text='+encodeURIComponent(msg);window.location.href=url};
-  actions.append(cp,open);row.append(name,actions);$('users').append(row);
+  open.onclick=()=>{
+   // Используем HTTPS-ссылку: iOS может передать её установленному Telegram-клиенту,
+   // например Whitegram, через системное подтверждение «Открыть в приложении».
+   const link=document.createElement('a');
+   link.href='https://t.me/'+encodeURIComponent(u);
+   link.target='_self';
+   link.rel='noopener';
+   document.body.appendChild(link);
+   link.click();
+   link.remove();
+  };
+  actions.append(cp,open);row.append(info,actions);$('users').append(row);
  });
 }
 $('file').addEventListener('change',async e=>{
- const f=e.target.files[0];if(!f)return;
- const txt=await f.text();
+ const f=e.target.files[0];if(!f)return;const txt=await f.text();
  const found=[...txt.matchAll(/@([A-Za-z0-9_]{5,32})/g)].map(m=>m[1]);
  const seen=new Set();let dup=0;users=[];
- for(const raw of found){const u=cleanUsername(raw),k=u.toLowerCase();if(seen.has(k)){dup++;continue}seen.add(k);users.push(u)}
- $('dupes').textContent='Дубликатов: '+dup;
- $('fileName').textContent=f.name+' · найдено '+found.length+' упоминаний';
- render();
+ for(const raw of found){const k=raw.toLowerCase();if(seen.has(k)){dup++;continue}seen.add(k);users.push(raw)}
+ $('dupes').textContent='Дубликатов: '+dup;$('fileName').textContent=f.name+' · найдено '+found.length+' упоминаний';render();
 });
 $('filter').addEventListener('input',render);
+$('templateSelect').addEventListener('change',e=>{if(e.target.value!=='')loadTemplate(Number(e.target.value))});
+$('saveTemplate').onclick=()=>{
+ const text=$('message').value.trim(),name=$('templateName').value.trim();
+ if(!text){alert('Сначала напиши текст сообщения.');return}
+ if(!name){alert('Добавь название шаблона.');return}
+ const arr=getTemplates(),idx=$('templateSelect').value;
+ if(idx!==''&&arr[Number(idx)])arr[Number(idx)]={name,text};else arr.push({name,text});
+ saveTemplates(arr);renderTemplates();$('templateSelect').value=String(idx!==''?Number(idx):arr.length-1);alert('Сообщение сохранено на этом устройстве.');
+};
 $('copy').onclick=async()=>{
  const t=$('message').value.trim();if(!t){alert('Сначала напиши сообщение.');return}
- try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопировано ✓';setTimeout(()=>$('copy').textContent='Скопировать сообщение',1400)}
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопировано ✓';setTimeout(()=>$('copy').textContent='Копировать',1400)}
  catch{alert('Не удалось скопировать. Выдели текст вручную.')}
 };
-$('message').value=localStorage.getItem('telegramHelperMessageV3')||'';
-$('message').addEventListener('input',()=>localStorage.setItem('telegramHelperMessageV3',$('message').value));
+
+const SOUND_KEY='telegramHelperSoundsV7';
+let soundEnabled=localStorage.getItem(SOUND_KEY)==='on';
+let audioContext=null;
+function updateSoundButton(){
+ $('soundToggle').textContent='Sounds: '+(soundEnabled?'On':'Off');
+ $('soundToggle').classList.toggle('active',soundEnabled);
+}
+function playUiSound(){
+ if(!soundEnabled)return;
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(520,audioContext.currentTime);
+  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.025,audioContext.currentTime+0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.055);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+0.06);
+ }catch{}
+}
+$('soundToggle').addEventListener('click',()=>{
+ soundEnabled=!soundEnabled;
+ localStorage.setItem(SOUND_KEY,soundEnabled?'on':'off');
+ updateSoundButton();
+ if(soundEnabled)playUiSound();
+});
+document.addEventListener('click',e=>{
+ if(e.target.closest('button') && !e.target.closest('#soundToggle'))playUiSound();
+},true);
+
+function showScreen(which){
+ const helper=which==='helper';
+ $('helperScreen').classList.toggle('hidden',!helper);
+ $('settingsScreen').classList.toggle('hidden',helper);
+ $('helperTab').classList.toggle('active',helper);
+ $('settingsTab').classList.toggle('active',!helper);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$('helperTab').addEventListener('click',()=>showScreen('helper'));
+$('settingsTab').addEventListener('click',()=>showScreen('settings'));
+
+setTheme(localStorage.getItem('telegramHelperThemeV5')||localStorage.getItem('telegramHelperThemeV4')||'purple');
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{
+ setTheme(b.dataset.theme);
+ document.querySelectorAll('[data-theme]').forEach(x=>x.classList.toggle('active',x===b));
+ localStorage.setItem('telegramHelperThemeV5',b.dataset.theme);
+}));
+setEffect(localStorage.getItem('telegramHelperEffectV5')||'none');
+document.querySelectorAll('[data-effect]').forEach(b=>b.addEventListener('click',()=>setEffect(b.dataset.effect)));
+document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===(localStorage.getItem('telegramHelperThemeV5')||localStorage.getItem('telegramHelperThemeV4')||'purple')));
+$('wallpaperFile').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){alert('Выбери изображение, GIF или видео.');return}
+ try{await storeWallpaper(file);showWallpaperPreview(file,file.type,file.name)}catch{alert('Не удалось сохранить файл. Попробуй изображение или видео меньшего размера.')}
+});
+$('removeWallpaper').addEventListener('click',async()=>{
+ try{await deleteWallpaper()}catch{}
+ if(wallpaperUrl){URL.revokeObjectURL(wallpaperUrl);wallpaperUrl=null}
+ $('wallpaper').pause();$('wallpaper').removeAttribute('src');$('wallpaper').load();$('wallpaper').style.display='none';
+ document.body.style.backgroundImage='';document.body.classList.remove('has-wallpaper');
+ $('wallpaperPreview').textContent='Предпросмотр фона';$('wallpaperInfo').textContent='Фон удалён.';
+ $('wallpaperFile').value='';
+});
+$('resetEffects').addEventListener('click',()=>{setEffect('none');$('wallpaperInfo').textContent='Эффекты фона сброшены.'});
+loadSavedWallpaper();
+updateSoundButton();
+renderTemplates();
 </script>
 </body>
 </html>
