@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10111a">
+<title>Telegram Helper V3</title>
+<style>
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#242044 0,#10111a 55%);color:#f5f5fa;padding:calc(18px + env(safe-area-inset-top)) 15px calc(24px + env(safe-area-inset-bottom))}
+.app{max-width:640px;margin:auto}
+header{padding:12px 4px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.8px;color:#b9a8ff;font-weight:800}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9c72ff,#5530b8);display:grid;place-items:center;font-size:18px;color:white}
+h1{font-size:27px;margin:14px 0 5px;letter-spacing:-.5px}
+p{color:#b9bbca;font-size:14px;line-height:1.5;margin:7px 0}
+.card{background:#1b1d29eF;border:1px solid #343447;border-radius:19px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0002}
+.section-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px}
+.num{background:#302650;color:#cbbaff;border-radius:8px;padding:5px 8px;font-size:12px}
+label{display:block;font-weight:650;font-size:13px;margin:14px 0 8px}
+textarea,input{width:100%;background:#11131c;color:#fff;border:1px solid #3d4053;border-radius:12px;padding:13px;font:inherit;outline:none}
+textarea{min-height:120px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{border-color:#9875f5}
+button,.filelabel{display:inline-flex;align-items:center;justify-content:center;background:#7954dc;color:white;border:0;border-radius:12px;padding:12px 14px;font-weight:750;font-size:14px;cursor:pointer;min-height:43px}
+.filelabel{width:100%;margin-top:13px}
+.secondary{background:#303344;color:#f1efff}
+.wide{width:100%;margin-top:10px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.pill{background:#11131c;border:1px solid #303344;border-radius:10px;padding:9px 11px;color:#d9d7e8;font-size:13px}
+.hint{font-size:12px;color:#9fa3b6}
+#users{margin-top:10px}
+.user{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #303344}
+.user:last-child{border:0}
+.username{font-weight:750;overflow-wrap:anywhere}
+.actions{display:flex;gap:7px;flex-shrink:0}
+.actions button{padding:9px 11px;min-height:37px;font-size:12px}
+.empty{color:#aeb1c2;text-align:center;padding:20px 8px;font-size:14px}
+.hidden{display:none}
+.notice{background:#28233b;border:1px solid #4b3b70;border-radius:12px;padding:11px 12px;margin-top:12px;color:#cfc4f5;font-size:12px;line-height:1.45}
+.footer{text-align:center;color:#777b90;font-size:11px;padding:14px 0}
+</style>
+</head>
+<body>
+<main class="app">
+<header>
+ <div class="brand"><span class="logo">✦</span> PERSONAL TOOL</div>
+ <h1>Telegram Helper <span style="color:#a88aff">V3</span></h1>
+ <p>Загрузи TXT, найди нужный профиль и подготовь сообщение. Отправка всегда остаётся ручной.</p>
+</header>
+<section class="card">
+ <div class="section-title"><span class="num">01</span> Импорт списка</div>
+ <label class="filelabel" for="file">Выбрать TXT-файл</label>
+ <input id="file" type="file" accept=".txt,text/plain" class="hidden">
+ <p id="fileName" class="hint">Файл обрабатывается локально на устройстве.</p>
+ <div class="stats"><span class="pill" id="count">Пользователей: 0</span><span class="pill" id="dupes">Дубликатов: 0</span></div>
+</section>
+<section class="card">
+ <div class="section-title"><span class="num">02</span> Общее сообщение</div>
+ <label for="message">Текст сообщения</label>
+ <textarea id="message" placeholder="Напиши здесь сообщение…"></textarea>
+ <button class="secondary wide" id="copy">Скопировать сообщение</button>
+ <div class="notice">Отправляй сообщения только тем людям, которые согласились их получать. Приложение не рассылает сообщения автоматически.</div>
+</section>
+<section class="card">
+ <div class="section-title"><span class="num">03</span> Список профилей</div>
+ <label for="filter">Поиск пользователя</label>
+ <input id="filter" placeholder="Введи username…">
+ <div id="users" class="empty">Сначала выбери TXT-файл.</div>
+</section>
+<div class="footer">Telegram Helper · V3 · данные TXT обрабатываются на устройстве</div>
+</main>
+<script>
+let users=[];
+const $=id=>document.getElementById(id);
+function cleanUsername(s){return s.replace(/^@/,'').trim()}
+function render(){
+ const q=$('filter').value.trim().toLowerCase();
+ const list=users.filter(u=>u.toLowerCase().includes(q));
+ $('count').textContent='Пользователей: '+users.length;
+ $('users').replaceChildren();
+ if(!list.length){$('users').className='empty';$('users').textContent=users.length?'Ничего не найдено.':'Сначала выбери TXT-файл.';return}
+ $('users').className='';
+ list.forEach(u=>{
+  const row=document.createElement('div');row.className='user';
+  const name=document.createElement('span');name.className='username';name.textContent='@'+u;
+  const actions=document.createElement('div');actions.className='actions';
+  const cp=document.createElement('button');cp.className='secondary';cp.textContent='Копировать';
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText('@'+u);cp.textContent='Готово ✓';setTimeout(()=>cp.textContent='Копировать',1200)}catch{alert('@'+u)}};
+  const open=document.createElement('button');open.textContent='Открыть профиль';
+  open.onclick=()=>{const msg=$('message').value.trim();let url='https://t.me/'+encodeURIComponent(u);if(msg)url+='?text='+encodeURIComponent(msg);window.location.href=url};
+  actions.append(cp,open);row.append(name,actions);$('users').append(row);
+ });
+}
+$('file').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const txt=await f.text();
+ const found=[...txt.matchAll(/@([A-Za-z0-9_]{5,32})/g)].map(m=>m[1]);
+ const seen=new Set();let dup=0;users=[];
+ for(const raw of found){const u=cleanUsername(raw),k=u.toLowerCase();if(seen.has(k)){dup++;continue}seen.add(k);users.push(u)}
+ $('dupes').textContent='Дубликатов: '+dup;
+ $('fileName').textContent=f.name+' · найдено '+found.length+' упоминаний';
+ render();
+});
+$('filter').addEventListener('input',render);
+$('copy').onclick=async()=>{
+ const t=$('message').value.trim();if(!t){alert('Сначала напиши сообщение.');return}
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Скопировано ✓';setTimeout(()=>$('copy').textContent='Скопировать сообщение',1400)}
+ catch{alert('Не удалось скопировать. Выдели текст вручную.')}
+};
+$('message').value=localStorage.getItem('telegramHelperMessageV3')||'';
+$('message').addEventListener('input',()=>localStorage.setItem('telegramHelperMessageV3',$('message').value));
+</script>
+</body>
+</html>
