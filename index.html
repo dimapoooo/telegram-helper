@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10111a">
-<title>Telegram Helper V6</title>
+<title>Telegram Helper V9</title>
 <style>
 :root{color-scheme:dark;--bg:#10111a;--glow:#242044;--panel:#1b1d29;--line:#343447;--text:#f5f5fa;--muted:#b9bbca;--accent:#7954dc;--accent2:#302650;--field:#11131c}
 *{box-sizing:border-box}
@@ -79,12 +79,14 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .nav-item.active{background:var(--accent2);color:var(--text);border-color:var(--accent)}
 .nav-icon{font-size:18px;line-height:1}
 .settings-card{margin-top:14px}
+.status-filters{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.status-filter{background:var(--field);border:1px solid var(--line);color:var(--muted);padding:7px 10px;min-height:32px;font-size:11px;border-radius:9px}.status-filter.active{background:var(--accent2);color:var(--text);border-color:var(--accent)}.lock-screen{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at top,var(--glow),var(--bg) 65%);display:flex;align-items:center;justify-content:center;padding:24px}.lock-screen.hidden{display:none}.lock-box{width:min(100%,360px);text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
 </style>
 </head>
 <body>
 <div id="ambient" aria-hidden="true"></div>
 <video id="wallpaper" autoplay muted loop playsinline></video>
 <div id="wallpaperShade" aria-hidden="true"></div>
+<div id="lockScreen" class="lock-screen hidden"><div class="lock-box"><div class="logo" style="margin:auto">✦</div><h2>Telegram Helper</h2><p>Подтверди вход на этом устройстве.</p><button id="unlockBio" class="wide" type="button">Unlock with Face ID</button><p id="lockMessage" class="small-label"></p></div></div>
 <main class="app">
 <header>
  <div class="brand"><span class="logo">✦</span> PERSONAL TOOL</div>
@@ -119,9 +121,10 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  <p>Отмечай статус контакта и добавляй личные заметки.</p>
  <label for="filter">Поиск пользователя</label>
  <input id="filter" placeholder="Введи username…">
+ <div class="status-filters"><button type="button" class="status-filter active" data-status="All">All</button><button type="button" class="status-filter" data-status="New">New</button><button type="button" class="status-filter" data-status="Contacted">Contacted</button><button type="button" class="status-filter" data-status="Done">Done</button></div>
  <div id="users" class="empty">Сначала выбери TXT-файл.</div>
 </section>
-<div class="footer">Telegram Helper · V6 · данные хранятся на устройстве</div>
+<div class="footer">Telegram Helper · V9 · данные сохраняются на этом устройстве</div>
 </section>
 <section class="screen hidden" id="settingsScreen">
  <div class="screen-heading">
@@ -183,10 +186,15 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   <div class="help-item"><b>Как открыть профиль?</b><p>Нажми «Открыть профиль» рядом с username. Отправка сообщений всегда вручную.</p></div>
  </section>
  <section class="card settings-card">
-  <div class="section-title"><span class="num">06</span> Data & privacy</div>
+  <div class="section-title"><span class="num">06</span> Security & backup</div><p>Биометрический вход и резервная копия.</p>
+  <div class="compact-grid"><button class="secondary" id="enableBio" type="button">Enable Face ID</button><button class="secondary" id="disableBio" type="button">Turn off lock</button><button class="secondary" id="exportBackup" type="button">Export backup</button><button class="secondary" id="importBackupBtn" type="button">Restore backup</button></div>
+  <input id="importBackupFile" type="file" accept="application/json" class="hidden"><p class="small-label" id="securityInfo">Safari может использовать Face ID или код-пароль устройства.</p>
+ </section>
+ <section class="card settings-card">
+  <div class="section-title"><span class="num">07</span> Data & privacy</div>
   <p>TXT-файлы обрабатываются прямо на устройстве. Сохранённые шаблоны и выбранная тема хранятся в браузере этого устройства.</p>
  </section>
- <div class="footer">Telegram Helper · V6</div>
+ <div class="footer">Telegram Helper · V9</div>
 </section>
 </main>
 <nav class="bottom-nav" aria-label="Main navigation">
@@ -194,7 +202,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  <button class="nav-item" id="settingsTab" type="button"><span class="nav-icon">⚙</span><span>Settings</span></button>
 </nav>
 <script>
-let users=[];
+let users=(()=>{try{return JSON.parse(localStorage.getItem('telegramHelperUsersV9')||'[]')}catch{return []}})();
 const $=id=>document.getElementById(id);
 const KEY='telegramHelperTemplatesV4';
 const THEMES={
@@ -286,7 +294,7 @@ function renderTemplates(){
 }
 function loadTemplate(i){const t=getTemplates()[i];if(!t)return;$('templateSelect').value=String(i);$('templateName').value=t.name;$('message').value=t.text}
 function render(){
- const q=$('filter').value.trim().toLowerCase(),list=users.filter(u=>u.toLowerCase().includes(q));
+ const q=$('filter').value.trim().toLowerCase(),selected=document.querySelector('.status-filter.active')?.dataset.status||'All',list=users.filter(u=>u.toLowerCase().includes(q)&&(selected==='All'||(getProfileData(u).status||'New')===selected));
  $('count').textContent='Пользователей: '+users.length;$('users').replaceChildren();
  if(!list.length){$('users').className='empty';$('users').textContent=users.length?'Ничего не найдено.':'Сначала выбери TXT-файл.';return}
  $('users').className='';
@@ -298,7 +306,7 @@ function render(){
   const saved=getProfileData(u);
   const status=document.createElement('button');status.type='button';status.className='profile-status';status.textContent=saved.status||'New';
   status.title='Нажми, чтобы изменить статус';
-  status.onclick=()=>{const states=['New','Contacted','Done'];const next=states[(states.indexOf(saved.status||'New')+1)%states.length];saved.status=next;saveProfileData(u,saved);status.textContent=next};
+  status.onclick=()=>{const states=['New','Contacted','Done'];const next=states[(states.indexOf(saved.status||'New')+1)%states.length];saved.status=next;saveProfileData(u,saved);render()};
   const notePreview=document.createElement('span');notePreview.className='hint';notePreview.textContent=saved.note?'Заметка: '+saved.note:'';
   meta.append(status,notePreview);info.append(name,meta);
   const actions=document.createElement('div');actions.className='actions';
@@ -327,7 +335,7 @@ $('file').addEventListener('change',async e=>{
  const found=[...txt.matchAll(/@([A-Za-z0-9_]{5,32})/g)].map(m=>m[1]);
  const seen=new Set();let dup=0;users=[];
  for(const raw of found){const k=raw.toLowerCase();if(seen.has(k)){dup++;continue}seen.add(k);users.push(raw)}
- $('dupes').textContent='Дубликатов: '+dup;$('fileName').textContent=f.name+' · найдено '+found.length+' упоминаний';render();
+ $('dupes').textContent='Дубликатов: '+dup;$('fileName').textContent=f.name+' · найдено '+found.length+' упоминаний';localStorage.setItem('telegramHelperUsersV9',JSON.stringify(users));localStorage.setItem('telegramHelperDupesV9',String(dup));render();
 });
 $('filter').addEventListener('input',render);
 $('templateSelect').addEventListener('change',e=>{if(e.target.value!=='')loadTemplate(Number(e.target.value))});
@@ -412,6 +420,20 @@ $('removeWallpaper').addEventListener('click',async()=>{
  $('wallpaperFile').value='';
 });
 $('resetEffects').addEventListener('click',()=>{setEffect('none');$('wallpaperInfo').textContent='Эффекты фона сброшены.'});
+
+// Compact status filters
+ document.querySelectorAll('.status-filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.status-filter').forEach(x=>x.classList.toggle('active',x===b));render()}));
+ $('dupes').textContent='Дубликатов: '+(localStorage.getItem('telegramHelperDupesV9')||'0');if(users.length){$('fileName').textContent='Сохранённый список · '+users.length+' профилей';render()}
+// Device biometrics via WebAuthn. The browser/OS controls the actual Face ID prompt.
+ const BIO='telegramHelperBioCredentialV9';const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ function bioOK(){return isSecureContext&&!!(navigator.credentials&&window.PublicKeyCredential)}
+ async function enableBio(){if(!bioOK()){alert('Открой сайт через HTTPS в Safari. Биометрия здесь не поддерживается.');return}try{if(PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&!(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())){alert('На устройстве не найден подходящий биометрический вход.');return}const cred=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Telegram Helper',id:location.hostname},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'helper-user',displayName:'Telegram Helper'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000,attestation:'none'}});if(!cred)throw Error();localStorage.setItem(BIO,JSON.stringify({id:b64u(cred.rawId)}));$('securityInfo').textContent='Биометрический вход включён на этом устройстве.';alert('Готово. При следующем открытии сайт запросит биометрическое подтверждение.')}catch(e){alert('Не получилось включить. Проверь настройки Face ID и попробуй ещё раз.')}}
+ async function unlockBio(){let saved;try{saved=JSON.parse(localStorage.getItem(BIO)||'null')}catch{}if(!saved?.id){$('lockScreen').classList.add('hidden');return}if(!bioOK()){$('lockMessage').textContent='Открой сайт в Safari на этом устройстве.';return}try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:un64(saved.id)}],userVerification:'required',timeout:60000}});$('lockScreen').classList.add('hidden')}catch(e){$('lockMessage').textContent='Не удалось подтвердить вход. Нажми кнопку ещё раз.'}}
+ $('enableBio').onclick=enableBio;$('disableBio').onclick=()=>{if(confirm('Отключить биометрический вход?')){localStorage.removeItem(BIO);$('securityInfo').textContent='Биометрический вход выключен.';$('lockScreen').classList.add('hidden')}};$('unlockBio').onclick=unlockBio;if(localStorage.getItem(BIO)){$('lockScreen').classList.remove('hidden');unlockBio()}
+// Backup includes browser-stored data and selected wallpaper, but not the biometric credential.
+ async function exportBackup(){const data={format:'TelegramHelperBackupV1',localStorage:{},wallpaper:null};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k!==BIO)data.localStorage[k]=localStorage.getItem(k)}try{const w=await readWallpaper();if(w){const d=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(w.blob)});data.wallpaper={data:d,type:w.type,name:w.name}}}catch{}const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.href=url;a.download='telegram-helper-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+ $('exportBackup').onclick=exportBackup;$('importBackupBtn').onclick=()=>$('importBackupFile').click();$('importBackupFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.format!=='TelegramHelperBackupV1'||!d.localStorage)throw Error();if(!confirm('Восстановить копию? Текущие данные будут заменены.'))return;Object.keys(localStorage).forEach(k=>{if(k!==BIO)localStorage.removeItem(k)});Object.entries(d.localStorage).forEach(([k,v])=>localStorage.setItem(k,String(v)));if(d.wallpaper?.data){const blob=await(await fetch(d.wallpaper.data)).blob();await storeWallpaper(new File([blob],d.wallpaper.name||'wallpaper',{type:d.wallpaper.type||blob.type}))}alert('Копия восстановлена. Страница перезагрузится.');location.reload()}catch{alert('Не удалось прочитать резервную копию.')}finally{e.target.value=''}};
+
 loadSavedWallpaper();
 updateSoundButton();
 renderTemplates();
