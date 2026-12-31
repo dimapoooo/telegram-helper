@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10111a">
-<title>Telegram Helper V9</title>
+<title>Telegram Helper V10</title>
 <style>
 :root{color-scheme:dark;--bg:#10111a;--glow:#242044;--panel:#1b1d29;--line:#343447;--text:#f5f5fa;--muted:#b9bbca;--accent:#7954dc;--accent2:#302650;--field:#11131c}
 *{box-sizing:border-box}
@@ -124,7 +124,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  <div class="status-filters"><button type="button" class="status-filter active" data-status="All">All</button><button type="button" class="status-filter" data-status="New">New</button><button type="button" class="status-filter" data-status="Contacted">Contacted</button><button type="button" class="status-filter" data-status="Done">Done</button></div>
  <div id="users" class="empty">Сначала выбери TXT-файл.</div>
 </section>
-<div class="footer">Telegram Helper · V9 · данные сохраняются на этом устройстве</div>
+<div class="footer">Telegram Helper · V10.1 · данные сохраняются на этом устройстве</div>
 </section>
 <section class="screen hidden" id="settingsScreen">
  <div class="screen-heading">
@@ -193,8 +193,13 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
  <section class="card settings-card">
   <div class="section-title"><span class="num">07</span> Data & privacy</div>
   <p>TXT-файлы обрабатываются прямо на устройстве. Сохранённые шаблоны и выбранная тема хранятся в браузере этого устройства.</p>
+  <div class="compact-grid" style="margin-top:10px">
+   <button class="secondary" id="resetSettings" type="button">Сбросить настройки</button>
+   <button class="secondary" id="clearTxt" type="button">Удалить TXT и профили</button>
+  </div>
+  <p class="small-label">Сброс настроек вернёт оформление по умолчанию. Удаление TXT очистит импортированный список и статусы профилей. Шаблоны сообщений останутся.</p>
  </section>
- <div class="footer">Telegram Helper · V9</div>
+ <div class="footer">Telegram Helper · V10.1</div>
 </section>
 </main>
 <nav class="bottom-nav" aria-label="Main navigation">
@@ -317,10 +322,12 @@ function render(){
   cp.onclick=async()=>{try{await navigator.clipboard.writeText('@'+u);cp.textContent='Готово ✓';setTimeout(()=>cp.textContent='Копировать',1200)}catch{alert('@'+u)}};
   const open=document.createElement('button');open.textContent='Открыть профиль';
   open.onclick=()=>{
-   // Используем HTTPS-ссылку: iOS может передать её установленному Telegram-клиенту,
-   // например Whitegram, через системное подтверждение «Открыть в приложении».
+   // Telegram deep link: text is supplied as a draft, never sent automatically.
+   const draft=$('message').value.trim();
+   const base='https://t.me/'+encodeURIComponent(u);
+   const target=draft ? base+'?text='+encodeURIComponent(draft) : base;
    const link=document.createElement('a');
-   link.href='https://t.me/'+encodeURIComponent(u);
+   link.href=target;
    link.target='_self';
    link.rel='noopener';
    document.body.appendChild(link);
@@ -420,6 +427,30 @@ $('removeWallpaper').addEventListener('click',async()=>{
  $('wallpaperFile').value='';
 });
 $('resetEffects').addEventListener('click',()=>{setEffect('none');$('wallpaperInfo').textContent='Эффекты фона сброшены.'});
+
+// Separate reset actions: preferences do not erase templates; TXT reset clears imported profiles and their statuses.
+$('resetSettings').addEventListener('click',async()=>{
+ if(!confirm('Сбросить настройки оформления, обои, звуки и Face ID? Шаблоны и TXT-список останутся.'))return;
+ ['telegramHelperThemeV4','telegramHelperThemeV5','telegramHelperEffectV5',SOUND_KEY,'telegramHelperBioCredentialV9'].forEach(k=>localStorage.removeItem(k));
+ soundEnabled=false;updateSoundButton();setTheme('purple');setEffect('none');
+ try{await deleteWallpaper()}catch{}
+ if(wallpaperUrl){URL.revokeObjectURL(wallpaperUrl);wallpaperUrl=null}
+ $('wallpaper').pause();$('wallpaper').removeAttribute('src');$('wallpaper').load();$('wallpaper').style.display='none';
+ document.body.style.backgroundImage='';document.body.classList.remove('has-wallpaper');
+ $('wallpaperPreview').textContent='Предпросмотр фона';$('wallpaperInfo').textContent='Поддерживаются фото, GIF и видео. Для видео звук отключён.';$('wallpaperFile').value='';
+ $('lockScreen').classList.add('hidden');$('securityInfo').textContent='Настройки сброшены. Биометрический вход выключен.';
+ document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme==='purple'));
+ document.querySelectorAll('[data-effect]').forEach(b=>b.classList.toggle('active',b.dataset.effect==='none'));
+ alert('Настройки сброшены. Шаблоны и TXT-список сохранены.');
+});
+$('clearTxt').addEventListener('click',()=>{
+ if(!confirm('Удалить импортированный TXT-список, все профили, их статусы и заметки? Сохранённые шаблоны и настройки останутся.'))return;
+ users=[];localStorage.removeItem('telegramHelperUsersV9');localStorage.removeItem('telegramHelperDupesV9');localStorage.removeItem('telegramHelperProfilesV6');
+ $('file').value='';$('fileName').textContent='Файл обрабатывается локально на устройстве.';$('count').textContent='Пользователей: 0';$('dupes').textContent='Дубликатов: 0';$('filter').value='';
+ document.querySelectorAll('.status-filter').forEach(b=>b.classList.toggle('active',b.dataset.status==='All'));
+ $('users').className='empty';$('users').textContent='Сначала выбери TXT-файл.';
+ alert('TXT-список и данные профилей удалены.');
+});
 
 // Compact status filters
  document.querySelectorAll('.status-filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.status-filter').forEach(x=>x.classList.toggle('active',x===b));render()}));
